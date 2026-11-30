@@ -1,1 +1,6 @@
-
+-- Optional read policy if the existing public creator listing policy is missing.
+-- Review existing policies before applying; do not duplicate policies blindly.
+-- CREATE POLICY "creators_select_published_or_own"
+-- ON public.creators FOR SELECT
+-- TO anon, authenticated
+-- USING (status = 'published' OR user_id = auth.uid());
